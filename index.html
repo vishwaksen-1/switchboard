@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101211">
+  <meta name="description" content="A quiet multi-task stopwatch. Switch between tasks and track focused time.">
+  <title>Switchboard — Task timers</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Switchboard home"><span class="mark">◷</span> switchboard</a>
+      <div class="top-actions">
+        <span class="save-state" id="saveState">Saved locally</span>
+        <button class="icon-button" id="helpButton" type="button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="Current task">
+      <div class="eyebrow"><span class="live-dot" id="liveDot"></span><span id="statusLabel">READY</span></div>
+      <div class="current-name" id="currentName">No task selected</div>
+      <div class="main-clock" id="currentClock">00:00:00</div>
+      <div class="hero-actions">
+        <button class="primary-button" id="switchButton" type="button"><span class="button-icon">↻</span> Switch task <kbd>Space</kbd></button>
+        <button class="quiet-button" id="pauseButton" type="button">Pause <kbd>P</kbd></button>
+      </div>
+      <div class="switch-hint" id="switchHint">Add a task below to begin.</div>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h1>Tasks <span class="count" id="taskCount">0</span></h1></div>
+        <button class="text-button" id="addButton" type="button">＋ Add task <kbd>Enter</kbd></button>
+      </div>
+
+      <form class="add-form" id="addForm" autocomplete="off" hidden>
+        <label class="sr-only" for="taskInput">Task name</label>
+        <input id="taskInput" maxlength="60" placeholder="What are you working on?" required>
+        <button class="add-submit" type="submit">Add</button>
+        <button class="cancel-add" id="cancelAdd" type="button" aria-label="Cancel">×</button>
+      </form>
+
+      <div class="task-list" id="taskList" aria-live="polite">
+        <div class="empty-state" id="emptyState">Your timers will appear here.<br><span>Add a task, then press Space whenever you switch.</span></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>One task at a time. Time is counted only while active.</span>
+      <button class="text-button subtle" id="resetAllButton" type="button">Reset all times</button>
+    </footer>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">QUICK CONTROLS</span><h2>Keyboard shortcuts</h2></div><button class="icon-button" id="closeHelp" aria-label="Close">×</button></div>
+    <div class="shortcut-list">
+      <div><kbd>Space</kbd><span>Pause current, switch to next active task</span></div>
+      <div><kbd>Enter</kbd><span>Add a task (or submit its name)</span></div>
+      <div><kbd>Delete</kbd><span>Delete selected task</span></div>
+      <div><kbd>U</kbd><span>Undo last deletion</span></div>
+      <div><kbd>F</kbd><span>Freeze / unfreeze selected task</span></div>
+      <div><kbd>P</kbd><span>Pause / resume current task</span></div>
+      <div><kbd>↑</kbd> <kbd>↓</kbd><span>Select previous / next task</span></div>
+      <div><kbd>Esc</kbd><span>Close dialog / cancel adding</span></div>
+    </div>
+    <p class="dialog-note">Shortcuts are disabled while typing in a text field. Frozen tasks keep their time but are skipped when switching.</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Switchboard — multitasking stopwatch
 
-A tiny static task timer for GitHub Pages. Only one task runs at a time; Space pauses it and moves to the next unfrozen task.
+A tiny static task timer for GitHub Pages. Only one task runs at a time; Space switches to the next unfrozen task.
 
 ## Files
 
@@ -32,17 +32,18 @@ The site is static and uses relative asset paths, so it works from a GitHub Page
 | `↑` / `↓` | Select previous / next task |
 | `Esc` | Close add field or dialog |
 
-You can also click a task to select it, double-click it to start it, or use the per-task freeze and delete controls.
+Click a task to select it, or use the per-task freeze and delete controls. On touch devices, hold the floating orb to open quick actions, or drag it to reposition it.
 
 ## Behavior and data
 
-- A newly added task starts immediately if no task is currently running.
+- A newly added task starts immediately if no task is selected as active.
 - Space cycles through unfrozen tasks in their list order. Frozen tasks are skipped.
-- With only one unfrozen task, Space toggles it between running and paused.
-- Freezing the active task pauses it and starts the next unfrozen task, if one exists.
-- Deleting the active task starts the next available unfrozen task.
+- With only one unfrozen task, Space resumes it if paused; it does not pause a running task.
+- Freezing or deleting the active task pauses it; choose another task or press Space to continue.
+- Press `P` to pause or resume the active task.
 - Timers are saved in this browser's `localStorage`. They are not synced between devices or browsers.
 - The clock measures elapsed wall time while active. It continues across tab changes and normal browser backgrounding.
 - Reset all times is confirmed before it clears accumulated time.
+- The floating quick-action orb position is saved locally on the device.
 
 No analytics, cookies, backend, or account required.

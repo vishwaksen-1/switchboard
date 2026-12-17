@@ -41,6 +41,7 @@ window.Switchboard = window.Switchboard || {};
     appearanceButton: $("#appearanceButton"),
     appearanceDialog: $("#appearanceDialog"),
     closeAppearance: $("#closeAppearance"),
+    doneAppearance: $("#doneAppearance"),
     backgroundImageFile: $("#backgroundImageFile"),
     backgroundImageUrl: $("#backgroundImageUrl"),
     applyBackgroundUrl: $("#applyBackgroundUrl"),
@@ -65,6 +66,7 @@ window.Switchboard = window.Switchboard || {};
     appearance: {
       image: null,
       imageUrl: "",
+      imageAverage: null,
       opacity: 30,
       autoPalette: true,
       colors: [],

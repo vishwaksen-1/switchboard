@@ -28,7 +28,7 @@
 }
 
 .mark {
-  color: var(--primary);
+  color: var(--primary-text, var(--primary));
   font-size: 23px;
 }
 
@@ -87,12 +87,25 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--faint);
+  background: var(--dot-idle);
 }
 
 .live-dot.running {
-  background: var(--primary);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 55%, transparent);
+  background: var(--dot-running);
+  box-shadow: 0 0 10px var(--dot-running-glow);
+  animation: live-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes live-blink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--dot-running-glow);
+  }
+
+  50% {
+    opacity: .24;
+    box-shadow: 0 0 2px transparent;
+  }
 }
 
 .current-name {
@@ -212,13 +225,13 @@ kbd {
   border: 0;
   background: transparent;
 
-  color: var(--accent);
+  color: var(--accent-text, var(--accent));
   font-size: 12px;
   font-weight: 600;
 }
 
 .text-button:hover {
-  color: var(--highlight);
+  color: var(--highlight-text, var(--highlight));
 }
 
 .add-form {
@@ -291,7 +304,14 @@ kbd {
   font-size: 13px;
   line-height: 1.9;
 
-  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+}
+
+body.has-bg-image .empty-state,
+body.has-bg-image .task-row,
+body.has-bg-image .quiet-button {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .empty-state span {
@@ -334,12 +354,13 @@ kbd {
   flex: 0 0 7px;
 
   border-radius: 50%;
-  background: var(--faint);
+  background: var(--dot-idle);
 }
 
 .task-row.running .task-indicator {
-  background: var(--primary);
-  box-shadow: 0 0 9px color-mix(in srgb, var(--primary) 45%, transparent);
+  background: var(--dot-running);
+  box-shadow: 0 0 9px var(--dot-running-glow);
+  animation: live-blink 1.2s ease-in-out infinite;
 }
 
 .task-info {
@@ -389,6 +410,7 @@ kbd {
   color: var(--faint);
 
   font-size: 14px;
+  transition: background-color .15s, color .15s, box-shadow .15s;
 }
 
 .task-tool:hover {
@@ -396,8 +418,20 @@ kbd {
   color: var(--text);
 }
 
+.task-tool.freeze.is-frozen {
+  color: var(--ice);
+  background: color-mix(in srgb, var(--ice) 10%, transparent);
+}
+
+.task-tool.freeze:hover {
+  color: var(--ice);
+  background: var(--ice-dim);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ice) 24%, transparent);
+}
+
 .task-tool.danger:hover {
   color: var(--danger);
+  background: var(--danger-dim);
 }
 
 /* Footer */

@@ -25,6 +25,7 @@
 
     const metadata = {
       imageUrl: appearance.imageUrl,
+      imageAverage: appearance.imageAverage,
       opacity: appearance.opacity,
       autoPalette: appearance.autoPalette,
       colors: appearance.colors,
@@ -52,6 +53,7 @@
       const saved = JSON.parse(raw);
 
       appearance.imageUrl = saved.imageUrl || "";
+      appearance.imageAverage = saved.imageAverage || null;
       appearance.opacity = Number.isFinite(saved.opacity)
         ? saved.opacity
         : 30;
@@ -96,16 +98,17 @@
   function applyBackground() {
     const { appearance } = state;
     const image = appearance.image || appearance.imageUrl;
+    const root = document.documentElement;
+
+    document.body.style.backgroundImage = "";
+    document.body.style.backgroundRepeat = "";
+    document.body.style.backgroundSize = "";
 
     if (!image) {
-      document.body.style.backgroundImage = "";
-      document.body.style.backgroundRepeat = "";
-      document.body.style.backgroundSize = "";
-
-      document.documentElement.style.removeProperty(
-        "--background-opacity"
-      );
-
+      root.style.removeProperty("--background-image");
+      root.style.removeProperty("--background-opacity");
+      document.body.classList.remove("has-bg-image");
+      palette.applyAdaptiveTheme();
       return;
     }
 
@@ -114,35 +117,34 @@
       Math.min(100, appearance.opacity)
     ) / 100;
 
-    // Dark overlay keeps existing text legible.
-    const overlay = 1 - opacity;
+    const escaped = String(image).replace(/["\\]/g, "\\$&");
 
-    document.body.style.backgroundImage =
-      `linear-gradient(
-      rgba(16, 18, 17, ${overlay}),
-      rgba(16, 18, 17, ${overlay})
-    ), url("${image}")`;
+    root.style.setProperty("--background-image", `url("${escaped}")`);
+    root.style.setProperty("--background-opacity", String(opacity));
+    document.body.classList.add("has-bg-image");
 
-    document.body.style.backgroundRepeat = "repeat";
-    document.body.style.backgroundSize = "auto";
-
-    document.documentElement.style.setProperty(
-      "--background-opacity",
-      String(opacity)
-    );
+    palette.applyAdaptiveTheme();
   }
 
   function updateBackgroundPreview() {
     const { appearance } = state;
+    const hasImage = Boolean(appearance.image || appearance.imageUrl);
 
-    if (appearance.image || appearance.imageUrl) {
+    if (hasImage) {
       elements.backgroundPreview.hidden = false;
-
       elements.backgroundPreviewImage.src =
         appearance.image || appearance.imageUrl;
     } else {
       elements.backgroundPreview.hidden = true;
       elements.backgroundPreviewImage.removeAttribute("src");
+    }
+
+    if (elements.removeBackground) {
+      elements.removeBackground.hidden = !hasImage;
+    }
+
+    if (elements.regeneratePalette) {
+      elements.regeneratePalette.disabled = !hasImage;
     }
   }
 
@@ -163,8 +165,11 @@
           await saveAppearanceImage(source);
         }
 
-        applyBackground();
-        updateBackgroundPreview();
+        try {
+          appearance.imageAverage = palette.sampleImageAverage(image);
+        } catch {
+          appearance.imageAverage = null;
+        }
 
         if (appearance.autoPalette) {
           try {
@@ -188,6 +193,8 @@
           }
         }
 
+        applyBackground();
+        updateBackgroundPreview();
         saveAppearanceMetadata();
 
         resolve();
@@ -241,6 +248,7 @@
   async function removeBackground() {
     state.appearance.image = null;
     state.appearance.imageUrl = "";
+    state.appearance.imageAverage = null;
 
     try {
       await db.delete("backgroundImage");
@@ -248,6 +256,7 @@
       // Continue removing the background from the interface.
     }
 
+    elements.backgroundImageUrl.value = "";
     applyBackground();
     updateBackgroundPreview();
 
@@ -264,6 +273,26 @@
       "click",
       closeAppearance
     );
+
+    if (elements.doneAppearance) {
+      elements.doneAppearance.addEventListener(
+        "click",
+        closeAppearance
+      );
+    }
+
+    const uploadLabel = document.querySelector(
+      'label[for="backgroundImageFile"]'
+    );
+
+    if (uploadLabel) {
+      uploadLabel.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          elements.backgroundImageFile.click();
+        }
+      });
+    }
 
     elements.appearanceDialog.addEventListener(
       "click",
@@ -351,6 +380,8 @@
 
           image.onload = () => {
             try {
+              appearance.imageAverage =
+                palette.sampleImageAverage(image);
               appearance.colors = palette.arrangePalette(
                 palette.extractPalette(image)
               );
@@ -381,17 +412,9 @@
       const input = $(`#paletteInput${i}`);
 
       input.addEventListener("input", () => {
-        const { appearance } = state;
-
-        appearance.customColors[i - 1] = input.value;
-
-        const colors = appearance.colors.map(
-          (color, index) =>
-            appearance.customColors[index] || color
-        );
+        state.appearance.customColors[i - 1] = input.value;
 
         palette.updatePaletteUI();
-        palette.applyPalette(colors);
         saveAppearanceMetadata();
       });
     }
@@ -408,6 +431,7 @@
         state.appearance = {
           image: null,
           imageUrl: "",
+          imageAverage: null,
           opacity: 30,
           autoPalette: true,
           colors: [],
@@ -423,16 +447,8 @@
         localStorage.removeItem(APPEARANCE_KEY);
 
         document.body.style.backgroundImage = "";
-
-        document.documentElement.style.removeProperty(
-          "--background-opacity"
-        );
-
-        for (let i = 1; i <= 5; i++) {
-          document.documentElement.style.removeProperty(
-            `--palette-${i}`
-          );
-        }
+        document.body.classList.remove("has-bg-image");
+        palette.resetThemeTokens();
 
         elements.backgroundImageUrl.value = "";
         elements.backgroundOpacity.value = 30;
@@ -472,12 +488,19 @@
     elements.autoPalette.checked =
       appearance.autoPalette;
 
+    if (appearance.colors.length || appearance.customColors.length) {
+      palette.updatePaletteUI();
+    } else {
+      palette.resetThemeTokens();
+    }
+
     applyBackground();
     updateBackgroundPreview();
 
-    if (appearance.colors.length) {
-      palette.updatePaletteUI();
-    } else if (appearance.image || appearance.imageUrl) {
+    if (
+      (appearance.image || appearance.imageUrl) &&
+      (!appearance.colors.length || !appearance.imageAverage)
+    ) {
       const source = appearance.image || appearance.imageUrl;
 
       try {

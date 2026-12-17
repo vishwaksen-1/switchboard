@@ -75,7 +75,7 @@
 
     setInterval(() => {
       if (state.activeId && state.runningSince !== null) {
-        tasks.render();
+        tasks.tick();
       }
     }, 250);
   }

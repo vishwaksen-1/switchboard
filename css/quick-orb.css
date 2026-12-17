@@ -22,7 +22,7 @@
     border-radius: 50%;
 
     background: color-mix(in srgb, var(--surface) 85%, transparent);
-    color: var(--primary);
+    color: var(--primary-text, var(--primary));
 
     box-shadow:
     0 5px 24px rgba(0, 0, 0, .35),
@@ -130,7 +130,7 @@
   }
 
   .wheel-action .wheel-icon {
-    color: var(--primary);
+    color: var(--primary-text, var(--primary));
     font-size: 19px;
     line-height: 1;
   }

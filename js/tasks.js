@@ -184,6 +184,10 @@
         row.classList.add("running");
       }
 
+      if (task.frozen) {
+        row.classList.add("frozen");
+      }
+
       const indicator = document.createElement("span");
       indicator.className = "task-indicator";
 
@@ -215,7 +219,8 @@
       const freezeButton = createTaskButton(
         task.frozen ? "↻" : "❄",
         task.frozen ? "Unfreeze task" : "Freeze task",
-        () => toggleFreeze(task.id)
+        () => toggleFreeze(task.id),
+        task.frozen ? "freeze is-frozen" : "freeze"
       );
 
       const deleteButton = createTaskButton(
@@ -240,6 +245,30 @@
     });
 
     app.quickOrb?.updateWheelButtons();
+  }
+
+  function tick() {
+    const activeTask = getActiveTask();
+
+    elements.currentClock.textContent = activeTask
+      ? formatTime(getTaskTime(activeTask))
+      : "00:00:00";
+
+    const rows = elements.taskList.querySelectorAll(".task-row");
+
+    if (rows.length !== state.tasks.length) {
+      render();
+      return;
+    }
+
+    rows.forEach((row, index) => {
+      const task = state.tasks[index];
+      const timeEl = row.querySelector(".task-time");
+
+      if (task && timeEl) {
+        timeEl.textContent = formatTime(getTaskTime(task));
+      }
+    });
   }
 
   function pauseActiveTask() {
@@ -476,6 +505,7 @@
     scheduleSave,
     loadData,
     render,
+    tick,
     startTask,
     pauseActiveTask,
     switchNext,

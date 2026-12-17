@@ -171,15 +171,47 @@
     <!-- Background image -->
     <section class="appearance-section">
 
-      <h3>Background image</h3>
+      <div class="appearance-section-head">
+        <div>
+          <h3>Background</h3>
+          <p class="setting-description">
+            Tile an image behind Switchboard.
+          </p>
+        </div>
 
-      <p class="setting-description">
-        Use an image as a repeating background for Switchboard.
-      </p>
+        <button
+          type="button"
+          class="text-button subtle danger-link"
+          id="removeBackground"
+          hidden>
+          Remove
+        </button>
+      </div>
+
+
+      <!-- Image preview -->
+      <div
+        class="background-preview"
+        id="backgroundPreview"
+        aria-label="Background image preview"
+        hidden>
+
+        <img
+          id="backgroundPreviewImage"
+          alt="Selected background preview"
+        >
+
+      </div>
+
 
       <div class="image-source-controls">
 
-        <label for="backgroundImageFile">
+        <label
+          for="backgroundImageFile"
+          class="upload-button"
+          tabindex="0"
+          role="button">
+          <span aria-hidden="true">↑</span>
           Upload image
         </label>
 
@@ -209,11 +241,12 @@
           <input
             type="url"
             id="backgroundImageUrl"
-            placeholder="https://example.com/image.jpg"
+            placeholder="https://example.com/wallpaper.jpg"
           >
 
           <button
             type="button"
+            class="apply-url-button"
             id="applyBackgroundUrl">
             Apply
           </button>
@@ -223,28 +256,15 @@
       </div>
 
 
-      <!-- Image preview -->
-      <div
-        class="background-preview"
-        id="backgroundPreview"
-        aria-label="Background image preview"
-        hidden>
-
-        <img
-          id="backgroundPreviewImage"
-          alt="Selected background preview"
-        >
-
-      </div>
-
-
       <!-- Background controls -->
       <div class="setting-control">
 
-        <label for="backgroundOpacity">
-          Background opacity
-          <span id="backgroundOpacityValue">30%</span>
-        </label>
+        <div class="setting-control-head">
+          <label for="backgroundOpacity">
+            Background opacity
+          </label>
+          <span class="value-badge" id="backgroundOpacityValue">30%</span>
+        </div>
 
         <input
           type="range"
@@ -256,48 +276,40 @@
 
       </div>
 
-
-      <button
-        type="button"
-        class="text-button subtle"
-        id="removeBackground">
-        Remove background image
-      </button>
-
     </section>
 
 
     <!-- Automatic palette -->
     <section class="appearance-section">
 
-      <div class="section-heading">
+      <div class="appearance-section-head">
         <div>
           <h3>Colour palette</h3>
           <p class="setting-description">
-            Generate a five-colour theme from your image.
+            Theme colours extracted from your wallpaper.
           </p>
         </div>
+
+        <button
+          type="button"
+          id="regeneratePalette"
+          class="mini-button">
+          ↻ Regenerate
+        </button>
       </div>
 
 
       <div class="palette-controls">
 
         <label class="toggle-control" for="autoPalette">
+          <span>Auto-extract from image</span>
           <input
             type="checkbox"
             id="autoPalette"
             checked
           >
-
-          <span>Automatic palette</span>
+          <span class="toggle-track" aria-hidden="true"></span>
         </label>
-
-        <button
-          type="button"
-          id="regeneratePalette"
-          class="text-button">
-          Regenerate
-        </button>
 
       </div>
 
@@ -309,60 +321,69 @@
         aria-label="Generated colour palette">
 
         <div class="palette-color">
-          <span class="color-swatch" id="paletteColor1"></span>
+          <div class="color-swatch-wrap">
+            <span class="color-swatch" id="paletteColor1"></span>
+            <input
+              type="color"
+              id="paletteInput1"
+              aria-label="Primary colour"
+            >
+          </div>
           <span class="color-label">Primary</span>
-          <input
-            type="color"
-            id="paletteInput1"
-            aria-label="Primary colour"
-          >
         </div>
 
         <div class="palette-color">
-          <span class="color-swatch" id="paletteColor2"></span>
+          <div class="color-swatch-wrap">
+            <span class="color-swatch" id="paletteColor2"></span>
+            <input
+              type="color"
+              id="paletteInput2"
+              aria-label="Secondary colour"
+            >
+          </div>
           <span class="color-label">Secondary</span>
-          <input
-            type="color"
-            id="paletteInput2"
-            aria-label="Secondary colour"
-          >
         </div>
 
         <div class="palette-color">
-          <span class="color-swatch" id="paletteColor3"></span>
+          <div class="color-swatch-wrap">
+            <span class="color-swatch" id="paletteColor3"></span>
+            <input
+              type="color"
+              id="paletteInput3"
+              aria-label="Accent colour"
+            >
+          </div>
           <span class="color-label">Accent</span>
-          <input
-            type="color"
-            id="paletteInput3"
-            aria-label="Accent colour"
-          >
         </div>
 
         <div class="palette-color">
-          <span class="color-swatch" id="paletteColor4"></span>
+          <div class="color-swatch-wrap">
+            <span class="color-swatch" id="paletteColor4"></span>
+            <input
+              type="color"
+              id="paletteInput4"
+              aria-label="Surface colour"
+            >
+          </div>
           <span class="color-label">Surface</span>
-          <input
-            type="color"
-            id="paletteInput4"
-            aria-label="Surface colour"
-          >
         </div>
 
         <div class="palette-color">
-          <span class="color-swatch" id="paletteColor5"></span>
+          <div class="color-swatch-wrap">
+            <span class="color-swatch" id="paletteColor5"></span>
+            <input
+              type="color"
+              id="paletteInput5"
+              aria-label="Highlight colour"
+            >
+          </div>
           <span class="color-label">Highlight</span>
-          <input
-            type="color"
-            id="paletteInput5"
-            aria-label="Highlight colour"
-          >
         </div>
 
       </div>
 
-      <p class="setting-description">
-        Colours are automatically selected from the image.
-        You can manually override individual colours.
+      <p class="setting-hint">
+        Click any swatch to customize a colour manually.
       </p>
 
     </section>
@@ -375,7 +396,14 @@
         type="button"
         id="resetAppearance"
         class="text-button subtle">
-        Reset appearance
+        Reset defaults
+      </button>
+
+      <button
+        type="button"
+        id="doneAppearance"
+        class="quiet-button dialog-done">
+        Done
       </button>
 
     </div>

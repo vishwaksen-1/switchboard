@@ -5,8 +5,18 @@ A tiny static task timer for GitHub Pages. Only one task runs at a time; Space s
 ## Files
 
 - `index.html` — page structure
-- `styles.css` — minimalist dark UI
-- `app.js` — timer logic, shortcuts, and local persistence
+- `css/base.css` — theme tokens, background layers, base resets, accessibility, reduced-motion
+- `css/workspace.css` — header, timer hero, task list, footer, responsive layout
+- `css/dialogs.css` — keyboard shortcuts and appearance dialogs
+- `css/quick-orb.css` — floating touch quick-action orb and radial wheel
+- `js/state.js` — constants, DOM references, and shared state
+- `js/db.js` — IndexedDB asset storage wrapper
+- `js/tasks.js` — task timer logic, rendering, and local persistence
+- `js/palette.js` — colour math, k-means palette extraction, and CSS theme application
+- `js/appearance.js` — background image loading, preview, and appearance controls
+- `js/shortcuts.js` — help dialog and keyboard shortcut handling
+- `js/quick-orb.js` — floating mobile quick-action orb and radial wheel
+- `js/app.js` — event wiring and application initialization
 - `README.md` — this guide
 
 ## Run locally

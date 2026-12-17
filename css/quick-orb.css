@@ -1,0 +1,153 @@
+/* Floating quick-action orb: touch devices only */
+
+.quick-orb,
+.quick-wheel {
+  display: none;
+}
+
+@media (max-width: 700px) and (pointer: coarse) {
+  .quick-orb {
+    position: fixed;
+    z-index: 1001;
+
+    right: max(18px, env(safe-area-inset-right));
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 12px);
+
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+
+    border: 1px solid color-mix(in srgb, var(--highlight) 24%, transparent);
+    border-radius: 50%;
+
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    color: var(--primary);
+
+    box-shadow:
+    0 5px 24px rgba(0, 0, 0, .35),
+    inset 0 1px 1px rgba(255, 255, 255, .12);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+
+  .quick-orb:active {
+    cursor: grabbing;
+  }
+
+  .orb-glyph {
+    position: relative;
+    z-index: 1;
+    font-size: 25px;
+    line-height: 1;
+  }
+
+  .orb-pulse {
+    position: absolute;
+    inset: -5px;
+
+    border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+    border-radius: 50%;
+
+    pointer-events: none;
+  }
+
+  .quick-orb.menu-open {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--surface) 95%, var(--accent));
+  }
+
+  .quick-wheel {
+    position: fixed;
+    z-index: 1000;
+
+    width: 230px;
+    height: 230px;
+
+    pointer-events: none;
+  }
+
+  .quick-wheel:not([hidden]) {
+    display: block;
+  }
+
+  .wheel-ring {
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    border-radius: 50%;
+
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .38);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .wheel-action {
+    position: absolute;
+    z-index: 1;
+
+    display: flex;
+    width: 66px;
+    min-height: 66px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 5px;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+
+    background: color-mix(in srgb, var(--surface) 90%, var(--panel));
+    color: var(--text);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    pointer-events: auto;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
+
+    transform: translate(-50%, -50%);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wheel-action:active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--surface) 75%, var(--accent));
+  }
+
+  .wheel-action .wheel-icon {
+    color: var(--primary);
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .quick-wheel {
+    animation: wheel-in .13s ease-out;
+  }
+
+  @keyframes wheel-in {
+    from {
+      opacity: 0;
+      transform: scale(.88);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
